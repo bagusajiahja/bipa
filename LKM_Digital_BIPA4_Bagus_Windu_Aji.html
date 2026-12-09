@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-LKM Digital BIPA 4: Berpendapat & Menawar di Pasar Banyumas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #0F3D3E;
+    --ink: #1B1209;
+    --red: #D93829;
+    --gold: #FFC93C;
+    --paper: #FFFDF7;
+    --cream: #FFF6E0;
+    --teal: #16696A;
+    --teal-soft: #E3F4F4;
+    --green: #1B7A3D;
+    --green-soft: #DCF5E5;
+    --muted: #5A4D3F;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 0 0, transparent 22px, rgba(255,201,60,.12) 23px 26px, transparent 27px),
+      radial-gradient(circle at 100% 0, transparent 22px, rgba(255,201,60,.12) 23px 26px, transparent 27px);
+    background-size: 64px 64px;
+    line-height: 1.55;
+  }
+  .awning {
+    background: repeating-linear-gradient(90deg, var(--red) 0 36px, #fff 36px 72px);
+    border-bottom: 6px solid var(--ink);
+    box-shadow: 0 8px 0 var(--gold);
+    padding: 18px 16px 24px;
+    text-align: center;
+  }
+  .awning-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 3px 16px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    margin-bottom: 8px;
+  }
+  .awning h1 {
+    margin: 0 auto;
+    max-width: 780px;
+    background: var(--ink);
+    color: var(--gold);
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 4.5vw, 38px);
+    line-height: 1.15;
+    padding: 8px 24px 10px;
+    border-radius: 18px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.35);
+  }
+  .awning p {
+    margin: 10px auto 0;
+    display: inline-block;
+    background: rgba(255,253,247,0.95);
+    padding: 4px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .container {
+    max-width: 880px;
+    margin: 28px auto 70px;
+    padding: 0 16px;
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .nav-pills a {
+    text-decoration: none;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform .1s, background .15s;
+  }
+  .nav-pills a:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+  }
+  .card {
+    background: var(--paper);
+    border: 4px solid var(--ink);
+    border-radius: 22px;
+    padding: 22px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 7px 0 var(--ink);
+  }
+  .sec-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 3px dashed #D6C9B4;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-title {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--ink);
+  }
+  .time-pill {
+    background: var(--teal);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    border: 2.5px solid var(--ink);
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin-bottom: 4px;
+    color: var(--muted);
+  }
+  input[type="text"], input[type="date"], textarea, select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 9px 12px;
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: #F4FBFB;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--teal-soft);
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .word-chip {
+    background: var(--gold);
+    color: var(--ink);
+    border: 2.5px solid var(--ink);
+    border-radius: 10px;
+    padding: 5px 13px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--ink);
+    transition: transform .1s, opacity .15s;
+  }
+  .word-chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .word-chip.selected {
+    background: var(--red);
+    color: #fff;
+  }
+  .q-item {
+    background: var(--cream);
+    border: 2px solid #D9CCB8;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .q-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 15.5px;
+  }
+  .blank-select {
+    width: auto !important;
+    min-width: 155px;
+    font-weight: 700;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+  }
+  .fb-inline {
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .fb-inline.ok { display: block; background: var(--green-soft); color: var(--green); border: 1.5px solid var(--green); }
+  .fb-inline.err { display: block; background: #FFE2E0; color: #A61C14; border: 1.5px solid var(--red); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    padding: 9px 18px;
+    border-radius: 14px;
+    border: 3px solid var(--ink);
+    background: var(--red);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--ink);
+    text-decoration: none;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-white { background: #fff; color: var(--ink); }
+  .btn-sm { font-size: 14.5px; padding: 6px 13px; border-radius: 11px; }
+
+  .score-banner {
+    display: none;
+    margin-top: 12px;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .model-ans {
+    display: none;
+    margin-top: 6px;
+    background: var(--green-soft);
+    border: 1.5px solid var(--green);
+    color: var(--ink);
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+
+  /* Reading & Audio Box */
+  .reading-box {
+    background: #FFF7EB;
+    border: 3px solid var(--red);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 12px 0;
+    font-size: 16px;
+  }
+  .reading-box h3 {
+    margin: 0 0 8px;
+    font-family: "Baloo 2", sans-serif;
+    font-size: 21px;
+    color: var(--red);
+  }
+  .hl-conj {
+    background: var(--gold);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-weight: 800;
+    border: 1.5px solid var(--ink);
+  }
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-soft);
+    border: 2.5px solid var(--ink);
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+
+  /* Roleplay Tabs & Timer */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .role-card {
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    padding: 16px;
+    background: #fff;
+  }
+  .role-card.buyer { border-top: 10px solid var(--teal); }
+  .role-card.seller { border-top: 10px solid var(--red); }
+  .timer-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+  .timer-display {
+    font-family: "Baloo 2", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* Peer Assessment Table */
+  table.peer-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14.5px;
+  }
+  table.peer-tbl th, table.peer-tbl td {
+    border: 2px solid var(--ink);
+    padding: 9px 10px;
+    text-align: left;
+  }
+  table.peer-tbl th {
+    background: var(--teal-soft);
+    font-weight: 800;
+  }
+
+  /* Exit Ticket Checker */
+  .live-meter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tag-check {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: #EFEFEF;
+    color: #555;
+  }
+  .tag-check.done {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: var(--green);
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .awning { box-shadow: none; background: #fff; border-bottom: 2px solid #000; }
+    .awning h1 { background: #fff; color: #000; border: 2px solid #000; box-shadow: none; }
+    .nav-pills, .audio-bar, .timer-box, .footer-actions, .btn { display: none !important; }
+    .card { box-shadow: none; border: 2px solid #000; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="awning">
+  <div class="awning-badge">E-LKM DIGITAL INTERAKTIF • BIPA 4 (TINGKAT MADYA)</div>
+  <h1>Unit 1: Berpendapat Runtut dan Menawar Santun di Pasar Banyumas</h1>
+  <p>Program BIPA Universitas Jenderal Soedirman (UNSOED) • Alokasi 120 Menit (2 JP)</p>
+</header>
+
+<div class="container">
+  <nav class="nav-pills" aria-label="Navigasi Bagian LKM">
+    <a href="#identitas">Identitas</a>
+    <a href="#bagian-a">A. Kata Hubung (10 mnt)</a>
+    <a href="#bagian-b">B. Gim Pasar Kata (15 mnt)</a>
+    <a href="#bagian-c">C. Teks Opini & Audio (10 mnt)</a>
+    <a href="#bagian-d">D. Roleplay & Pengamatan (30 mnt)</a>
+    <a href="#bagian-e">E. Catatan Akhir (5 mnt)</a>
+  </nav>
+
+  <!-- IDENTITAS PEMELAJAR -->
+  <section class="card" id="identitas">
+    <div class="sec-header">
+      <h2 class="sec-title">Identitas Pemelajar</h2>
+      <span class="time-pill" id="saveStatus">Tersimpan otomatis di perangkat</span>
+    </div>
+    <div class="grid-3">
+      <div>
+        <label for="namaPemelajar">Nama Lengkap Pemelajar</label>
+        <input type="text" id="namaPemelajar" placeholder="Contoh: Kenji Takahashi" oninput="saveAll()">
+      </div>
+      <div>
+        <label for="asalNegara">Asal Negara</label>
+        <input type="text" id="asalNegara" placeholder="Contoh: Jepang" oninput="saveAll()">
+      </div>
+      <div>
+        <label for="tglBelajar">Tanggal Pertemuan</label>
+        <input type="date" id="tglBelajar" oninput="saveAll()">
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN A: LATIHAN INTERAKTIF KATA HUBUNG -->
+  <section class="card" id="bagian-a">
+    <div class="sec-header">
+      <h2 class="sec-title">A. Latihan Interaktif Kata Hubung</h2>
+      <span class="time-pill">10 Menit • Kerjakan Berpasangan</span>
+    </div>
+    <p><strong>1. Pilih kata hubung yang tepat</strong> untuk melengkapi ketujuh kalimat di bawah ini (setiap kata pada kotak dipakai satu kali):</p>
+
+    <div class="word-bank" id="wordBank">
+      <span class="word-chip" data-word="sebab">sebab</span>
+      <span class="word-chip" data-word="akibat">akibat</span>
+      <span class="word-chip" data-word="akibatnya">akibatnya</span>
+      <span class="word-chip" data-word="meskipun">meskipun</span>
+      <span class="word-chip" data-word="namun">namun</span>
+      <span class="word-chip" data-word="sebaliknya">sebaliknya</span>
+      <span class="word-chip" data-word="bagaimanapun">bagaimanapun</span>
+    </div>
+
+    <div id="quizA1"></div>
+
+    <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px;">
+      <button type="button" class="btn btn-teal btn-sm" onclick="checkA1()">Periksa Jawaban Latihan 1</button>
+      <button type="button" class="btn btn-white btn-sm" onclick="resetA1()">Ulangi Pilihan</button>
+    </div>
+    <div class="score-banner" id="scoreA1"></div>
+
+    <hr style="border:0; border-top:2px dashed #D6C9B4; margin:20px 0;">
+
+    <p><strong>2. Perbaiki kesalahan kalimat berikut</strong> agar menjadi kalimat bahasa Indonesia baku yang tepat:</p>
+
+    <div class="q-item">
+      <label for="fix1">a. Kalimat salah: <em>“Walaupun harganya agak mahal, tetapi saya tetap membeli dua kotak nopia.”</em></label>
+      <input type="text" id="fix1" placeholder="Ketik perbaikan kalimat a di sini..." oninput="saveAll()">
+      <div class="model-ans" id="ansFix1"><strong>Contoh perbaikan tepat:</strong> Walaupun harganya agak mahal, saya tetap membeli dua kotak nopia. <em>(Kata "tetapi" dihapus agar tidak ganda dengan "walaupun".)</em></div>
+    </div>
+
+    <div class="q-item">
+      <label for="fix2">b. Kalimat salah: <em>“Hujan turun sangat deras sejak subuh. Akibat, pasar tradisional menjadi sepi.”</em></label>
+      <input type="text" id="fix2" placeholder="Ketik perbaikan kalimat b di sini..." oninput="saveAll()">
+      <div class="model-ans" id="ansFix2"><strong>Contoh perbaikan tepat:</strong> Hujan turun sangat deras sejak subuh. Akibatnya, pasar tradisional menjadi sepi. <em>(Di awal kalimat gunakan "Akibatnya,".)</em></div>
+    </div>
+
+    <div class="q-item">
+      <label for="fix3">c. Kalimat santai: <em>“Saya datang pagi biar dapat sayur segar, tapi pasarnya sudah ramai.”</em></label>
+      <input type="text" id="fix3" placeholder="Ubah menjadi ragam tulis baku di sini..." oninput="saveAll()">
+      <div class="model-ans" id="ansFix3"><strong>Contoh perbaikan tepat:</strong> Saya datang pagi agar mendapat sayur segar, tetapi/namun pasarnya sudah ramai.</div>
+    </div>
+
+    <button type="button" class="btn btn-gold btn-sm" onclick="toggleModelA2()">Tampilkan / Sembunyikan Contoh Perbaikan</button>
+  </section>
+
+  <!-- BAGIAN B: GIM WEB PASAR KATA -->
+  <section class="card" id="bagian-b">
+    <div class="sec-header">
+      <h2 class="sec-title">B. Praktik Gim Web: Pasar Kata</h2>
+      <span class="time-pill">15 Menit • Media Gim Digital</span>
+    </div>
+    <p>Klik tombol di bawah untuk membuka gim interaktif <strong>Pasar Kata</strong> di peramban kalian, selesaikan Level 1 sampai 3 (target minimal 1.200 poin), lalu catat hasilnya:</p>
+    <p style="margin:12px 0 16px;">
+      <a href="https://bagusajiahja.github.io/BIPA4/" target="_blank" rel="noopener" class="btn">
+        Buka Gim Web Pasar Kata (bagusajiahja.github.io/BIPA4)
+      </a>
+    </p>
+    <div class="grid-3">
+      <div class="q-item">
+        <label for="gLv1">Level 1: Lapak Kata Hubung</label>
+        <input type="text" id="gLv1" placeholder="Skor (mis. 750)" oninput="saveAll()" style="margin-bottom:6px;">
+        <input type="text" id="gNote1" placeholder="Kata hubung tersulit..." oninput="saveAll()">
+      </div>
+      <div class="q-item">
+        <label for="gLv2">Level 2: Tawar-Menawar Bu Sri</label>
+        <input type="text" id="gLv2" placeholder="Harga akhir (mis. Rp25.000)" oninput="saveAll()" style="margin-bottom:6px;">
+        <input type="text" id="gNote2" placeholder="Pengaruh nada sopan..." oninput="saveAll()">
+      </div>
+      <div class="q-item">
+        <label for="gLv3">Level 3: Susun Pendapat</label>
+        <input type="text" id="gLv3" placeholder="Predikat (mis. Juragan Pasar)" oninput="saveAll()" style="margin-bottom:6px;">
+        <input type="text" id="gNote3" placeholder="Langkah terpenting..." oninput="saveAll()">
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN C: TEKS OPINI INTERAKTIF & AUDIO -->
+  <section class="card" id="bagian-c">
+    <div class="sec-header">
+      <h2 class="sec-title">C. Teks Opini Digital & Audio Menyimak</h2>
+      <span class="time-pill">10 Menit • Persiapan Adu Pendapat</span>
+    </div>
+
+    <div class="audio-bar">
+      <button type="button" class="btn btn-teal btn-sm" onclick="speakText(1.0)">Dengarkan Teks (Normal)</button>
+      <button type="button" class="btn btn-gold btn-sm" onclick="speakText(0.82)">Dengarkan Lambat (BIPA)</button>
+      <button type="button" class="btn btn-white btn-sm" onclick="stopSpeech()">Hentikan Suara</button>
+      <button type="button" class="btn btn-white btn-sm" onclick="toggleHighlight()">Soroti Kata Hubung</button>
+    </div>
+
+    <article class="reading-box" id="opiniArticle">
+      <h3>Pasar Tradisional atau Swalayan?</h3>
+      <p id="opiniBody">
+        Setiap akhir pekan, saya memilih berbelanja di pasar tradisional, bukan di swalayan. Alasan utamanya sederhana: sayur dan buah di pasar lebih segar sebab baru dibawa petani pada pagi hari. Selain itu, pembeli bisa menawar harga sehingga pengeluaran lebih hemat. Memang, lorong pasar sempit dan lantainya sering becek. Meskipun demikian, keramahan para pedagang membuat suasana terasa hangat. Sebaliknya, swalayan tampak bersih dan sejuk, tetapi suasananya kaku. Bagaimanapun, pilihan terbaik tetap kembali pada kebutuhan masing-masing pembeli.
+      </p>
+    </article>
+
+    <div class="grid-3">
+      <div>
+        <label for="diskC1">1. Apa pendapat utama penulis?</label>
+        <textarea id="diskC1" rows="2" placeholder="Tulis jawaban singkat..." oninput="saveAll()"></textarea>
+      </div>
+      <div>
+        <label for="diskC2">2. Sebutkan 2 kata hubung kontras di teks!</label>
+        <textarea id="diskC2" rows="2" placeholder="Contoh: meskipun, sebaliknya..." oninput="saveAll()"></textarea>
+      </div>
+      <div>
+        <label for="diskC3">3. Kalian setuju atau tidak? Mengapa?</label>
+        <textarea id="diskC3" rows="2" placeholder="Saya setuju / tidak setuju sebab..." oninput="saveAll()"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN D: ROLEPLAY DIGITAL & PENGAMATAN TEMAN -->
+  <section class="card" id="bagian-d">
+    <div class="sec-header">
+      <h2 class="sec-title">D. Kartu Peran Digital & Pengamatan Teman</h2>
+      <span class="time-pill">30 Menit • 5 Mnt Persiapan + 25 Mnt Praktik</span>
+    </div>
+
+    <div class="timer-box">
+      <div>
+        <div style="font-size:13px; color:#D9CCB8; font-weight:700;">PENGATUR WAKTU SIMULASI KELAS</div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-gold btn-sm" onclick="startTimer(300)">Mulai Persiapan (5 Mnt)</button>
+        <button type="button" class="btn btn-teal btn-sm" onclick="startTimer(1500)">Mulai Roleplay (25 Mnt)</button>
+        <button type="button" class="btn btn-white btn-sm" onclick="stopTimer()">Jeda</button>
+      </div>
+    </div>
+
+    <p><strong>Pilih kartu peran kalian</strong> (klik salah satu agar kalian fokus pada peran masing-masing tanpa membaca catatan):</p>
+    <div class="tab-bar">
+      <button type="button" class="btn btn-teal btn-sm" onclick="showRole('all')">Tampilkan Semua Peran</button>
+      <button type="button" class="btn btn-gold btn-sm" onclick="showRole('buyer')">Saya Peran A (Pembeli)</button>
+      <button type="button" class="btn btn-sm" onclick="showRole('seller')">Saya Peran B (Penjual Nopia)</button>
+    </div>
+
+    <div class="grid-2" id="roleContainer">
+      <div class="role-card buyer" id="cardBuyer">
+        <h3 style="margin-top:0; color:var(--teal); font-family:'Baloo 2',sans-serif;">PERAN A: PEMBELI</h3>
+        <ul style="padding-left:18px; margin-bottom:0;">
+          <li><strong>Situasi:</strong> Mahasiswa asing ingin membeli 3 kotak nopia untuk oleh-oleh.</li>
+          <li><strong>Patokan Harga:</strong> Tawar mulai Rp20.000/kotak, batas tertinggi Rp25.000/kotak.</li>
+          <li><strong>Tugas Percakapan:</strong> Sapa penjual dengan sopan (Ibu/Bapak/Mbak/Mas), puji kue nopianya, dan tawar bertahap minimal 2 kali memakai kata hubung (<em>meskipun, namun</em>).</li>
+        </ul>
+      </div>
+      <div class="role-card seller" id="cardSeller">
+        <h3 style="margin-top:0; color:var(--red); font-family:'Baloo 2',sans-serif;">PERAN B: PENJUAL NOPIA</h3>
+        <ul style="padding-left:18px; margin-bottom:0;">
+          <li><strong>Situasi:</strong> Penjual oleh-oleh nopia dan mino di Pasar Banyumas.</li>
+          <li><strong>Patokan Harga:</strong> Harga awal Rp30.000/kotak, batas terendah Rp24.000/kotak.</li>
+          <li><strong>Tugas Percakapan:</strong> Tolak tawaran pertama dengan ramah sambil memberi alasan harga gula kelapa naik (<em>sebab/akibat</em>), lalu sepakati harga bersama.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:18px 0 6px; font-family:'Baloo 2',sans-serif;">Lembar Pengamatan Teman (Peer Assessment Digital)</h3>
+    <table class="peer-tbl">
+      <thead>
+        <tr>
+          <th>Hal yang Diamati</th>
+          <th style="width:150px;">Status</th>
+          <th>Komentar Singkat Teman</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Menyapa penjual dengan panggilan sopan (Ibu/Bapak/Mbak/Mas)</td>
+          <td>
+            <select id="peer1Status" onchange="saveAll()">
+              <option value="">-- Pilih --</option>
+              <option value="Sudah">Sudah</option>
+              <option value="Belum">Belum</option>
+            </select>
+          </td>
+          <td><input type="text" id="peer1Note" placeholder="Catatan..." oninput="saveAll()"></td>
+        </tr>
+        <tr>
+          <td>2. Memuji dagangan sebelum mulai menawar harga</td>
+          <td>
+            <select id="peer2Status" onchange="saveAll()">
+              <option value="">-- Pilih --</option>
+              <option value="Sudah">Sudah</option>
+              <option value="Belum">Belum</option>
+            </select>
+          </td>
+          <td><input type="text" id="peer2Note" placeholder="Catatan..." oninput="saveAll()"></td>
+        </tr>
+        <tr>
+          <td>3. Memakai minimal 2 kata hubung (sebab, akibat, meskipun, namun)</td>
+          <td>
+            <select id="peer3Status" onchange="saveAll()">
+              <option value="">-- Pilih --</option>
+              <option value="Sudah">Sudah</option>
+              <option value="Belum">Belum</option>
+            </select>
+          </td>
+          <td><input type="text" id="peer3Note" placeholder="Catatan..." oninput="saveAll()"></td>
+        </tr>
+        <tr>
+          <td>4. Menawar secara bertahap sampai sepakat dengan bahasa yang ramah</td>
+          <td>
+            <select id="peer4Status" onchange="saveAll()">
+              <option value="">-- Pilih --</option>
+              <option value="Sudah">Sudah</option>
+              <option value="Belum">Belum</option>
+            </select>
+          </td>
+          <td><input type="text" id="peer4Note" placeholder="Catatan..." oninput="saveAll()"></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BAGIAN E: CATATAN AKHIR / EXIT TICKET DIGITAL -->
+  <section class="card" id="bagian-e">
+    <div class="sec-header">
+      <h2 class="sec-title">E. Catatan Akhir Sebelum Pulang (Exit Ticket)</h2>
+      <span class="time-pill">5 Menit • Evaluasi Mandiri</span>
+    </div>
+
+    <div class="q-item">
+      <label for="exitPara">1. Tulislah 1 paragraf singkat berisi <strong>tepat 3 kalimat utuh</strong> tentang pilihan atau pengalaman belanja kalian menggunakan kata hubung <em>sebab</em>, <em>namun</em>, dan <em>bagaimanapun</em>:</label>
+      <textarea id="exitPara" rows="4" placeholder="Contoh: Saya senang berbelanja buah di pasar tradisional sebab harganya terjangkau. Namun, tempat parkirnya sering penuh pada hari Minggu. Bagaimanapun, pasar tradisional tetap menjadi pilihan utama saya." oninput="analyzeExit()"></textarea>
+      <div class="live-meter">
+        <span class="tag-check" id="chkSent">Jumlah kalimat: 0 / 3</span>
+        <span class="tag-check" id="chkSebab">Kata: sebab</span>
+        <span class="tag-check" id="chkNamun">Kata: namun</span>
+        <span class="tag-check" id="chkBagai">Kata: bagaimanapun</span>
+      </div>
+    </div>
+
+    <div class="q-item">
+      <label for="exitFix">2. Perbaiki kesalahan kalimat berikut: <em>“Walaupun hujan deras, tetapi pasar tetap ramai. Akibat, pedagang senang.”</em></label>
+      <input type="text" id="exitFix" placeholder="Ketik perbaikan kedua kalimat di sini..." oninput="saveAll()">
+    </div>
+
+    <div class="footer-actions">
+      <button type="button" class="btn btn-teal" onclick="copySummary()">Salin Hasil LKM (Kirim ke Pengajar)</button>
+      <button type="button" class="btn btn-gold" onclick="window.print()">Simpan PDF / Cetak Hasil LKM</button>
+    </div>
+    <div class="score-banner" id="copyStatus" style="text-align:center;"></div>
+  </section>
+</div>
+
+<script>
+const A1_DATA = [
+  {
+    pre: "1. Harga cabai di Pasar Wage Purwokerto naik",
+    post: "pasokan dari petani berkurang selama musim hujan.",
+    ans: "sebab",
+    exp: "Menjelaskan alasan/penyebab di dalam satu kalimat."
+  },
+  {
+    pre: "2. Harga kue nopia ikut naik",
+    post: "harga gula kelapa di pasar juga naik.",
+    ans: "akibat",
+    exp: "Menunjukkan penyebab langsung yang diikuti frasa benda."
+  },
+  {
+    pre: "3. Hujan turun sangat deras sejak subuh.",
+    post: ", suasana pasar pagi ini lebih sepi daripada biasanya.",
+    ans: "akibatnya",
+    exp: "Kata hubung antarkalimat di awal kalimat kedua untuk menyatakan dampak."
+  },
+  {
+    pre: "4.",
+    post: "lorong pasar cukup sempit, pembeli tetap senang datang berbelanja pada pagi hari.",
+    ans: "meskipun",
+    exp: "Menyatakan pertentangan di awal kalimat tanpa kata 'tetapi' di klausa kedua."
+  },
+  {
+    pre: "5. Kue nopia ini rasanya sangat gurih.",
+    post: ", isian gula kelapanya agak terlalu manis bagi saya.",
+    ans: "namun",
+    exp: "Menyatakan sisi lain/perlawanan di awal kalimat kedua."
+  },
+  {
+    pre: "6. Di pasar tradisional kita bisa menawar harga;",
+    post: ", di swalayan semua barang sudah memiliki harga pas.",
+    ans: "sebaliknya",
+    exp: "Membandingkan dua keadaan yang bertolak belakang."
+  },
+  {
+    pre: "7. Setiap tempat belanja punya kelebihan dan kekurangan.",
+    post: ", pasar tradisional terasa lebih akrab.",
+    ans: "bagaimanapun",
+    exp: "Menutup pendapat dengan makna 'apa pun keadaannya'."
+  }
+];
+
+const WORDS = ["sebab", "akibat", "akibatnya", "meskipun", "namun", "sebaliknya", "bagaimanapun"];
+
+function renderA1() {
+  const box = document.getElementById("quizA1");
+  box.innerHTML = A1_DATA.map((item, idx) => `
+    <div class="q-item">
+      <div class="q-row">
+        <span>${item.pre}</span>
+        <select class="blank-select" id="selA1_${idx}" onchange="saveAll()">
+          <option value="">-- pilih kata --</option>
+          ${WORDS.map(w => `<option value="${w}">${w}</option>`).join("")}
+        </select>
+        <span>${item.post}</span>
+      </div>
+      <div class="fb-inline" id="fbA1_${idx}"></div>
+    </div>
+  `).join("");
+}
+
+function checkA1() {
+  let benar = 0;
+  A1_DATA.forEach((item, idx) => {
+    const val = document.getElementById(`selA1_${idx}`).value;
+    const fb = document.getElementById(`fbA1_${idx}`);
+    if (val === item.ans) {
+      benar++;
+      fb.className = "fb-inline ok";
+      fb.textContent = `Tepat! (${item.ans}) — ${item.exp}`;
+    } else {
+      fb.className = "fb-inline err";
+      fb.textContent = val
+        ? `Kurang tepat. Jawaban yang sesuai adalah "${item.ans}". ${item.exp}`
+        : `Belum dipilih. Jawaban yang sesuai adalah "${item.ans}". ${item.exp}`;
+    }
+  });
+  const sb = document.getElementById("scoreA1");
+  sb.style.display = "block";
+  sb.textContent = `Skor Latihan 1: ${benar} dari ${A1_DATA.length} soal benar (${Math.round((benar/A1_DATA.length)*100)} poin).`;
+  saveAll();
+}
+
+function resetA1() {
+  A1_DATA.forEach((_, idx) => {
+    document.getElementById(`selA1_${idx}`).value = "";
+    const fb = document.getElementById(`fbA1_${idx}`);
+    fb.style.display = "none";
+    fb.className = "fb-inline";
+  });
+  document.getElementById("scoreA1").style.display = "none";
+  saveAll();
+}
+
+function toggleModelA2() {
+  ["ansFix1", "ansFix2", "ansFix3"].forEach(id => {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+  });
+}
+
+// Text-to-Speech Bahasa Indonesia for Section C
+const RAW_OPINI = "Pasar Tradisional atau Swalayan? Setiap akhir pekan, saya memilih berbelanja di pasar tradisional, bukan di swalayan. Alasan utamanya sederhana: sayur dan buah di pasar lebih segar sebab baru dibawa petani pada pagi hari. Selain itu, pembeli bisa menawar harga sehingga pengeluaran lebih hemat. Memang, lorong pasar sempit dan lantainya sering becek. Meskipun demikian, keramahan para pedagang membuat suasana terasa hangat. Sebaliknya, swalayan tampak bersih dan sejuk, tetapi suasananya kaku. Bagaimanapun, pilihan terbaik tetap kembali pada kebutuhan masing-masing pembeli.";
+
+function speakText(rate) {
+  if (!("speechSynthesis" in window)) {
+    alert("Peramban ini belum mendukung pemutar suara otomatis. Silakan baca teks secara mandiri.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(RAW_OPINI);
+  utter.lang = "id-ID";
+  utter.rate = rate;
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+let highlighted = false;
+function toggleHighlight() {
+  const bodyEl = document.getElementById("opiniBody");
+  highlighted = !highlighted;
+  if (!highlighted) {
+    bodyEl.textContent = "Setiap akhir pekan, saya memilih berbelanja di pasar tradisional, bukan di swalayan. Alasan utamanya sederhana: sayur dan buah di pasar lebih segar sebab baru dibawa petani pada pagi hari. Selain itu, pembeli bisa menawar harga sehingga pengeluaran lebih hemat. Memang, lorong pasar sempit dan lantainya sering becek. Meskipun demikian, keramahan para pedagang membuat suasana terasa hangat. Sebaliknya, swalayan tampak bersih dan sejuk, tetapi suasananya kaku. Bagaimanapun, pilihan terbaik tetap kembali pada kebutuhan masing-masing pembeli.";
+  } else {
+    bodyEl.innerHTML = 'Setiap akhir pekan, saya memilih berbelanja di pasar tradisional, bukan di swalayan. Alasan utamanya sederhana: sayur dan buah di pasar lebih segar <span class="hl-conj">sebab</span> baru dibawa petani pada pagi hari. Selain itu, pembeli bisa menawar harga sehingga pengeluaran lebih hemat. Memang, lorong pasar sempit dan lantainya sering becek. <span class="hl-conj">Meskipun</span> demikian, keramahan para pedagang membuat suasana terasa hangat. <span class="hl-conj">Sebaliknya</span>, swalayan tampak bersih dan sejuk, tetapi suasananya kaku. <span class="hl-conj">Bagaimanapun</span>, pilihan terbaik tetap kembali pada kebutuhan masing-masing pembeli.';
+  }
+}
+
+// Roleplay Filter & Timer
+function showRole(mode) {
+  const b = document.getElementById("cardBuyer");
+  const s = document.getElementById("cardSeller");
+  if (mode === "buyer") {
+    b.style.display = "block";
+    s.style.display = "none";
+  } else if (mode === "seller") {
+    b.style.display = "none";
+    s.style.display = "block";
+  } else {
+    b.style.display = "block";
+    s.style.display = "block";
+  }
+}
+
+let timerInt = null;
+let remSec = 300;
+function updateTimerUI() {
+  const m = String(Math.floor(remSec / 60)).padStart(2, "0");
+  const s = String(remSec % 60).padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+}
+function startTimer(sec) {
+  clearInterval(timerInt);
+  remSec = sec;
+  updateTimerUI();
+  timerInt = setInterval(() => {
+    if (remSec > 0) {
+      remSec--;
+      updateTimerUI();
+    } else {
+      clearInterval(timerInt);
+      alert("Waktu simulasi selesai! Silakan lanjutkan ke pengisian pengamatan teman.");
+    }
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInt);
+}
+
+// Exit Ticket Live Sentence & Conjunction Analyzer
+function analyzeExit() {
+  const txt = document.getElementById("exitPara").value.trim();
+  const sentences = txt ? txt.split(/[.!?]+/).map(s => s.trim()).filter(Boolean) : [];
+  const low = txt.toLowerCase();
+
+  const cSent = document.getElementById("chkSent");
+  cSent.textContent = `Jumlah kalimat: ${sentences.length} / 3`;
+  cSent.className = sentences.length === 3 ? "tag-check done" : "tag-check";
+
+  const hasSebab = /\bsebab\b/.test(low);
+  const hasNamun = /\bnamun\b/.test(low);
+  const hasBagai = /\bbagaimanapun\b/.test(low);
+
+  document.getElementById("chkSebab").className = hasSebab ? "tag-check done" : "tag-check";
+  document.getElementById("chkNamun").className = hasNamun ? "tag-check done" : "tag-check";
+  document.getElementById("chkBagai").className = hasBagai ? "tag-check done" : "tag-check";
+  saveAll();
+}
+
+// LocalStorage Persistence
+const FIELD_IDS = [
+  "namaPemelajar", "asalNegara", "tglBelajar",
+  "selA1_0", "selA1_1", "selA1_2", "selA1_3", "selA1_4", "selA1_5", "selA1_6",
+  "fix1", "fix2", "fix3",
+  "gLv1", "gNote1", "gLv2", "gNote2", "gLv3", "gNote3",
+  "diskC1", "diskC2", "diskC3",
+  "peer1Status", "peer1Note", "peer2Status", "peer2Note",
+  "peer3Status", "peer3Note", "peer4Status", "peer4Note",
+  "exitPara", "exitFix"
+];
+
+function saveAll() {
+  const data = {};
+  FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  try {
+    localStorage.setItem("elkm_bipa4_v1", JSON.stringify(data));
+    const st = document.getElementById("saveStatus");
+    st.textContent = "Tersimpan otomatis (" + new Date().toLocaleTimeString("id-ID", {hour:"2-digit", minute:"2-digit"}) + ")";
+  } catch (e) {}
+}
+
+function loadAll() {
+  try {
+    const raw = localStorage.getItem("elkm_bipa4_v1");
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && data[id] !== undefined) el.value = data[id];
+    });
+    analyzeExit();
+  } catch (e) {}
+}
+
+function copySummary() {
+  const g = id => (document.getElementById(id)?.value || "-").trim() || "-";
+  const summary = [
+    "=== HASIL E-LKM DIGITAL BIPA 4 (UNSOED) ===",
+    `Nama: ${g("namaPemelajar")} | Asal Negara: ${g("asalNegara")} | Tanggal: ${g("tglBelajar")}`,
+    "",
+    "[BAGIAN A - KATA HUBUNG]",
+    `1-7: ${[0,1,2,3,4,5,6].map(i => `${i+1}=${g("selA1_"+i)}`).join(", ")}`,
+    `Perbaikan a: ${g("fix1")}`,
+    `Perbaikan b: ${g("fix2")}`,
+    `Perbaikan c: ${g("fix3")}`,
+    "",
+    "[BAGIAN B - GIM PASAR KATA]",
+    `Level 1: ${g("gLv1")} (${g("gNote1")})`,
+    `Level 2: ${g("gLv2")} (${g("gNote2")})`,
+    `Level 3: ${g("gLv3")} (${g("gNote3")})`,
+    "",
+    "[BAGIAN C - DISKUSI TEKS OPINI]",
+    `1) ${g("diskC1")} | 2) ${g("diskC2")} | 3) ${g("diskC3")}`,
+    "",
+    "[BAGIAN D - PENGAMATAN TEMAN]",
+    `1. Sapaan: ${g("peer1Status")} (${g("peer1Note")})`,
+    `2. Pujian: ${g("peer2Status")} (${g("peer2Note")})`,
+    `3. Kata hubung: ${g("peer3Status")} (${g("peer3Note")})`,
+    `4. Tawar bertahap: ${g("peer4Status")} (${g("peer4Note")})`,
+    "",
+    "[BAGIAN E - EXIT TICKET]",
+    `Paragraf 3 Kalimat: ${g("exitPara")}`,
+    `Perbaikan Kilat: ${g("exitFix")}`
+  ].join("\n");
+
+  const banner = document.getElementById("copyStatus");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(summary).then(() => {
+      banner.style.display = "block";
+      banner.textContent = "Ringkasan jawaban E-LKM berhasil disalin! Silakan tempel (Paste) untuk dikirim ke pengajar.";
+    });
+  } else {
+    banner.style.display = "block";
+    banner.textContent = "Gunakan tombol Simpan PDF / Cetak Hasil LKM di samping untuk mengunduh jawaban.";
+  }
+}
+
+renderA1();
+loadAll();
+</script>
+</body>
+</html>
